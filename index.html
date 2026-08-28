@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4d34">
+  <meta name="description" content="Monte times de vôlei amador equilibrados de forma simples e justa.">
+  <title>Times de Vôlei</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏐</text></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-ball" aria-hidden="true">🏐</span>
+        <div>
+          <strong>Times de Vôlei</strong>
+          <span>Amador e equilibrado</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Navegação principal">
+    <button type="button" class="nav-btn active" data-page="home">
+      <i class="fa-solid fa-house"></i>
+      <span>Início</span>
+    </button>
+    <button type="button" class="nav-btn" data-page="players">
+      <i class="fa-solid fa-users"></i>
+      <span>Jogadores</span>
+    </button>
+    <button type="button" class="nav-btn" data-page="evaluate">
+      <i class="fa-solid fa-star"></i>
+      <span>Avaliar</span>
+    </button>
+    <button type="button" class="nav-btn" data-page="teams">
+      <i class="fa-solid fa-volleyball"></i>
+      <span>Times</span>
+    </button>
+    <button type="button" class="nav-btn" data-page="backup">
+      <i class="fa-solid fa-database"></i>
+      <span>Dados</span>
+    </button>
+  </nav>
+
+  <main>
+    <!-- INÍCIO -->
+    <section class="page active" data-page="home">
+      <div class="hero">
+        <h1>🏐 Times de Vôlei</h1>
+        <p>Monte times equilibrados de forma simples e justa.</p>
+      </div>
+
+      <div class="stats-grid" id="home-stats"></div>
+
+      <div class="quick-actions">
+        <button type="button" class="btn btn-primary" data-go="players">
+          <i class="fa-solid fa-user-plus"></i> Adicionar Jogador
+        </button>
+        <button type="button" class="btn btn-secondary" data-go="evaluate">
+          <i class="fa-solid fa-star"></i> Avaliar Jogadores
+        </button>
+        <button type="button" class="btn btn-secondary" data-go="teams">
+          <i class="fa-solid fa-volleyball"></i> Montar Times
+        </button>
+      </div>
+    </section>
+
+    <!-- JOGADORES -->
+    <section class="page" data-page="players">
+      <h2>Jogadores</h2>
+      <p class="lead">Cadastre o grupo. A média aparece depois das avaliações.</p>
+
+      <form id="player-form" class="add-form" autocomplete="off">
+        <label for="player-name">Nome do jogador</label>
+        <div class="add-row">
+          <input id="player-name" name="name" type="text" maxlength="40" placeholder="Ex: João" required>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Adicionar Jogador
+          </button>
+        </div>
+      </form>
+
+      <div id="players-list" class="stack"></div>
+    </section>
+
+    <!-- AVALIAR -->
+    <section class="page" data-page="evaluate">
+      <h2>Avaliar Jogadores</h2>
+      <p class="lead">A avaliação é anônima. Ninguém vê quem deu cada nota.</p>
+
+      <div class="card">
+        <label for="evaluator-select">Quem está avaliando?</label>
+        <select id="evaluator-select">
+          <option value="">Selecione seu nome</option>
+        </select>
+        <p class="hint" id="evaluator-hint">Usamos isso só para você não se avaliar.</p>
+      </div>
+
+      <div id="evaluate-list" class="stack"></div>
+
+      <div id="evaluate-actions" class="sticky-actions hidden">
+        <button type="button" class="btn btn-primary btn-block" id="save-ratings-btn">
+          <i class="fa-solid fa-check"></i> Salvar Avaliações
+        </button>
+      </div>
+    </section>
+
+    <!-- MONTAR TIMES -->
+    <section class="page" data-page="teams">
+      <h2>Montar Times</h2>
+      <p class="lead">Marque quem vai jogar nesta rodada.</p>
+
+      <div class="toolbar">
+        <button type="button" class="btn btn-ghost" id="select-all-btn">Selecionar Todos</button>
+        <button type="button" class="btn btn-ghost" id="clear-selection-btn">Limpar Seleção</button>
+      </div>
+      <p class="selected-count" id="selected-count">Jogadores selecionados: 0</p>
+
+      <div id="team-picker" class="stack"></div>
+
+      <div class="sticky-actions">
+        <button type="button" class="btn btn-primary btn-block" id="build-teams-btn">
+          🏐 Montar Times
+        </button>
+      </div>
+
+      <div id="teams-result" class="teams-result hidden"></div>
+
+      <h3 class="section-title">Histórico</h3>
+      <div class="toolbar">
+        <button type="button" class="btn btn-ghost" id="clear-history-btn">Limpar Histórico</button>
+      </div>
+      <div id="history-list" class="stack"></div>
+    </section>
+
+    <!-- DADOS / BACKUP -->
+    <section class="page" data-page="backup">
+      <h2>Dados / Backup</h2>
+      <p class="lead">Tudo fica salvo neste navegador. Exporte um arquivo para não perder.</p>
+
+      <div class="card-list">
+        <article class="card action-card">
+          <div>
+            <h3><i class="fa-solid fa-download"></i> Exportar Dados</h3>
+            <p>Baixa um arquivo JSON com jogadores, avaliações e histórico.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="export-btn">Exportar Dados</button>
+        </article>
+
+        <article class="card action-card">
+          <div>
+            <h3><i class="fa-solid fa-upload"></i> Importar Dados</h3>
+            <p>Restaura um backup anterior. Substitui os dados atuais.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="import-btn">Importar Dados</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </article>
+
+        <article class="card action-card">
+          <div>
+            <h3><i class="fa-solid fa-flask"></i> Dados de exemplo</h3>
+            <p>Carrega 12 jogadores fictícios para testar o site.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="sample-btn">Carregar dados de exemplo</button>
+        </article>
+
+        <article class="card action-card danger-card">
+          <div>
+            <h3><i class="fa-solid fa-trash"></i> Apagar Todos os Dados</h3>
+            <p>Remove jogadores, avaliações e histórico deste navegador.</p>
+          </div>
+          <button type="button" class="btn btn-danger" id="wipe-btn">Apagar Todos os Dados</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h3 id="modal-title"></h3>
+      <div id="modal-content"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
